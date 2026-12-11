@@ -34,7 +34,7 @@ export function Hero() {
             <Disc3 size={15} className="hero__disc-icon" aria-hidden="true" />
             <span>{siteContent.brand.subHeadline}</span>
           </span>
-          <span className="placeholder-tag">{siteContent.hero.placeholderNote}</span>
+          <span className="hero__kicker-right">{siteContent.hero.kickerRight}</span>
         </motion.div>
 
         <div className="hero__center">

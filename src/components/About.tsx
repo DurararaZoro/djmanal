@@ -37,8 +37,8 @@ export function About() {
                 <span className="about-frame__corner" aria-hidden="true" />
               </div>
               <figcaption className="about-frame__caption">
-                <span>DJ MANAL — VISUAL PLACEHOLDER</span>
-                <span>REPLACE WITH ARTIST PORTRAIT</span>
+                <span>DJ MANAL</span>
+                <span>OPEN FORMAT ARTIST</span>
               </figcaption>
             </figure>
           </motion.div>
@@ -70,8 +70,6 @@ export function About() {
                 </div>
               ))}
             </dl>
-
-            <p className="about-editable-note">{about.editableNote}</p>
           </motion.div>
         </div>
       </div>

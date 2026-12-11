@@ -83,6 +83,14 @@
   color: var(--ink-primary);
 }
 
+.hero__kicker-right {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
 .hero__disc-icon {
   color: var(--accent-orange);
 }

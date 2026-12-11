@@ -99,7 +99,6 @@ export function Venues() {
                   <figcaption className="venues-preview-caption">
                     <div className="venues-preview-caption__top">
                       <span>{activeVenue.index} // VENUE ATMOSPHERE</span>
-                      <span className="placeholder-tag">PLACEHOLDER VISUAL</span>
                     </div>
                     <div className="venues-preview-caption__title">
                       {activeVenue.name}

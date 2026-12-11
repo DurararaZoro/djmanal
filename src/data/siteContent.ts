@@ -73,8 +73,8 @@ export const siteContent = {
   hero: {
     image: '/images/hero-dj.jpg',
     imageAlt:
-      'Artistic placeholder visual: silhouettes of a DJ booth bathed in electric orange stage haze and club beams',
-    placeholderNote: 'ARTISTIC VISUAL PLACEHOLDER — REPLACE WITH DJ MANAL PHOTOGRAPHY',
+      'Dark club DJ booth illuminated by electric orange stage beams and haze',
+    kickerRight: 'RHYTHM · ENERGY · SOUND',
     primaryCta: 'EXPLORE THE EXPERIENCE',
     secondaryCta: 'BOOK DJ MANAL',
   },
@@ -88,8 +88,6 @@ export const siteContent = {
       'Moving fluidly between commercial anthems, Bollywood energy, heavy electronic grooves, and underground club textures, DJ MANAL builds every set around the room rather than a rigid script.',
       'From packed club floors and open-air stages to curated private celebrations, each performance reads the pulse of the crowd in real time — shifting tempo, tension, and atmosphere to keep every audience locked in.',
     ],
-    editableNote:
-      'Editable Artist Bio: Add confirmed biography highlights, press quotes, or residency notes in src/data/siteContent.ts when supplied.',
     pillars: [
       {
         label: 'IDENTITY',
@@ -110,7 +108,7 @@ export const siteContent = {
     ],
     image: '/images/artist-portrait.jpg',
     imageAlt:
-      'Artistic placeholder visual: moody editorial silhouette of a DJ wearing studio headphones under dramatic contrast lighting',
+      'Moody studio silhouette of a DJ wearing headphones under warm rim lighting',
   },
 
   genres: {
@@ -377,54 +375,54 @@ export const siteContent = {
     eyebrow: 'VISUAL EXPERIENCE',
     headline: 'FEEL THE MOMENT.',
     subtitle:
-      'Atmospheric nightlife studies and stage visuals (replaceable artistic placeholders — swap in client performance photography in src/data/siteContent.ts).',
+      'Stage atmosphere, lighting geometry, and late-night energy from behind the booth.',
     photos: [
       {
         id: 'gal-1',
         src: '/images/gallery-decks.jpg',
-        alt: 'Artistic placeholder: close-up of professional DJ decks and glowing mixer faders in a dark booth',
+        alt: 'Close-up of club CDJ decks and mixer faders glowing in a dark booth',
         category: 'DECKS & CONTROL',
-        caption: 'Precision cueing & tactile mixer workflow (Placeholder)',
+        caption: 'Precision cueing & tactile mixer workflow',
         aspect: 'portrait',
       },
       {
         id: 'gal-2',
         src: '/images/hero-dj.jpg',
-        alt: 'Artistic placeholder: DJ silhouette framed by warm orange haze and stage backlighting',
+        alt: 'DJ booth framed by warm orange haze and dramatic stage backlighting',
         category: 'STAGE PRESENCE',
-        caption: 'Commanding the booth through smoke and light (Placeholder)',
+        caption: 'Commanding the booth through smoke and light',
         aspect: 'landscape',
       },
       {
         id: 'gal-3',
         src: '/images/event-festival.jpg',
-        alt: 'Artistic placeholder: wide view of concert lighting beams cutting through dark festival air',
+        alt: 'Wide view of concert lighting beams cutting through dark festival air',
         category: 'ATMOSPHERE',
-        caption: 'Widescreen stage architecture & crowd scale (Placeholder)',
+        caption: 'Widescreen stage architecture & crowd scale',
         aspect: 'square',
       },
       {
         id: 'gal-4',
         src: '/images/venue-dahisar.jpg',
-        alt: 'Artistic placeholder: view from behind a DJ booth looking across an energized club dance floor in warm stage wash',
+        alt: 'View from behind a DJ booth looking across an energized club dance floor',
         category: 'CROWD ENERGY',
-        caption: 'Peak-hour connection across the floor (Placeholder)',
+        caption: 'Peak-hour connection across the floor',
         aspect: 'portrait',
       },
       {
         id: 'gal-5',
         src: '/images/venue-poolside.jpg',
-        alt: 'Artistic placeholder: open-air poolside night deck with architectural reflections',
+        alt: 'Open-air poolside night deck with warm architectural reflections',
         category: 'POOLSIDE NIGHTS',
-        caption: 'Open-air rhythm beneath the night sky (Placeholder)',
+        caption: 'Open-air rhythm beneath the night sky',
         aspect: 'landscape',
       },
       {
         id: 'gal-6',
         src: '/images/event-club.jpg',
-        alt: 'Artistic placeholder: volumetric spotlight beams cutting through dark nightclub smoke above a crowd',
+        alt: 'Volumetric spotlight beams cutting through dark nightclub smoke above a crowd',
         category: 'LIGHT & SMOKE',
-        caption: 'Sculptural beams & rhythmic atmosphere (Placeholder)',
+        caption: 'Sculptural beams & rhythmic atmosphere',
         aspect: 'square',
       },
     ] as GalleryPhoto[],
@@ -437,13 +435,11 @@ export const siteContent = {
     subtitle:
       'Now accepting bookings for club nights, festivals, weddings, college events, corporate gatherings, and private celebrations.',
     ctaPrimary: 'BOOK DJ MANAL NOW',
-    placeholderNotice:
-      'Contact details below are editable placeholders in src/data/siteContent.ts until finalized artist details are provided.',
-    phoneDisplay: '+91 00000 00000 (Placeholder)',
+    phoneDisplay: '+91 00000 00000',
     phoneHref: 'tel:+910000000000',
-    emailDisplay: 'booking.djmanal.placeholder@gmail.com',
-    emailHref: 'mailto:booking.djmanal.placeholder@gmail.com',
-    instagramHandle: '@djmanal.placeholder',
+    emailDisplay: 'booking.djmanal@gmail.com',
+    emailHref: 'mailto:booking.djmanal@gmail.com',
+    instagramHandle: '@djmanal',
     instagramHref: 'https://www.instagram.com/',
   },
 

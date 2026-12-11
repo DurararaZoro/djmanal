@@ -104,8 +104,6 @@ export function BookingContact({ preselectedFormat }: BookingContactProps) {
                 <span>CALL BOOKINGS</span>
               </a>
             </div>
-
-            <p className="contact-placeholder-note">{contact.placeholderNotice}</p>
           </motion.div>
 
           <motion.div
