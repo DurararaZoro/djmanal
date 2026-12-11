@@ -1,0 +1,45 @@
+:root {
+  /* Core Darkroom Palette */
+  --bg-void: #070709;
+  --bg-charcoal: #0f0f13;
+  --bg-elevated: #17171d;
+  --bg-glass: rgba(12, 12, 16, 0.78);
+
+  /* Ink Hierarchy */
+  --ink-primary: #f4f1ea;
+  --ink-secondary: #b0aba0;
+  --ink-muted: #767268;
+
+  /* Signature Accents */
+  --accent-orange: #ff4d1c;
+  --accent-orange-glow: rgba(255, 77, 28, 0.28);
+  --accent-lime: #d4ff2a;
+  --accent-violet: #8b5cf6;
+
+  /* Architectural Hairlines */
+  --border-subtle: rgba(244, 241, 234, 0.11);
+  --border-strong: rgba(244, 241, 234, 0.28);
+
+  /* Typography Families */
+  --font-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Fluid Type Scale (WCAG 1.4.4 safe: max <= 2.5 * min) */
+  --text-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
+  --text-base: clamp(1rem, 0.94rem + 0.3vw, 1.15rem);
+  --text-lg: clamp(1.15rem, 1rem + 0.65vw, 1.55rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.4vw, 2.35rem);
+  --text-2xl: clamp(1.85rem, 1.25rem + 3.1vw, 4.2rem);
+  --text-hero: clamp(2.85rem, 1.8rem + 5.2vw, 7rem);
+
+  /* Layout & Spacing */
+  --container-max: 1440px;
+  --gutter: clamp(1.125rem, 3.5vw, 3.5rem);
+  --section-pad-y: clamp(4.5rem, 8vw, 9rem);
+
+  /* Motion Timing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

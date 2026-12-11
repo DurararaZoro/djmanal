@@ -1,0 +1,259 @@
+.contact-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-glow {
+  position: absolute;
+  inset: auto auto -25% -12%;
+  width: min(65vw, 46rem);
+  height: min(65vw, 46rem);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 77, 28, 0.16) 0%,
+    rgba(212, 255, 42, 0.05) 48%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+
+.contact-pitch {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+.contact-headline {
+  max-width: 14ch;
+}
+
+.contact-subtitle {
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  max-width: 40ch;
+}
+
+.contact-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  padding-top: 0.35rem;
+}
+
+.contact-placeholder-note {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  border-left: 1px solid var(--border-strong);
+  padding-left: 0.9rem;
+  max-width: 50ch;
+}
+
+.contact-ledger {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.contact-channel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: clamp(1.35rem, 2.5vw, 2rem);
+  padding-inline: 0.45rem;
+  border-bottom: 1px solid var(--border-subtle);
+  transition:
+    padding-inline-start 0.3s var(--ease-editorial),
+    background-color 0.25s ease;
+}
+
+.contact-channel__left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.contact-channel__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-orange);
+}
+
+.contact-channel__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 0.95rem + 0.95vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+
+.contact-channel__arrow {
+  flex-shrink: 0;
+  color: var(--ink-secondary);
+  transition:
+    transform 0.25s var(--ease-editorial),
+    color 0.25s ease;
+}
+
+.contact-channel:hover {
+  padding-inline-start: 0.95rem;
+  background-color: rgba(244, 241, 234, 0.028);
+}
+
+.contact-channel:hover .contact-channel__arrow {
+  color: var(--accent-lime);
+  transform: translate(3px, -3px);
+}
+
+/* Booking Inquiry <dialog> */
+.booking-dialog {
+  width: min(36rem, calc(100vw - 2rem));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-charcoal);
+  color: var(--ink-primary);
+}
+
+.booking-dialog::backdrop {
+  background-color: rgba(5, 5, 7, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.booking-dialog__panel {
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.booking-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.booking-dialog__eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-orange);
+  margin-bottom: 0.35rem;
+}
+
+.booking-dialog__title {
+  font-size: 1.75rem;
+}
+
+.booking-dialog__close {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+}
+
+.booking-dialog__close:hover {
+  border-color: var(--accent-orange);
+  color: var(--ink-primary);
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.booking-field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 540px) {
+  .booking-field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.booking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.booking-field label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.booking-field input,
+.booking-field select,
+.booking-field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  background-color: var(--bg-void);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  font-size: 0.95rem;
+}
+
+.booking-field input:focus,
+.booking-field select:focus,
+.booking-field textarea:focus {
+  outline: none;
+  border-color: var(--accent-orange);
+}
+
+.booking-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.booking-form__submit {
+  flex: 1 1 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-channel {
+    transition: background-color 0.2s ease;
+  }
+  .contact-channel:hover {
+    padding-inline-start: 0.45rem;
+  }
+  .contact-channel:hover .contact-channel__arrow {
+    transform: none;
+  }
+}

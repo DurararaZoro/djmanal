@@ -1,0 +1,227 @@
+.venues-section {
+  background-color: var(--bg-charcoal);
+}
+
+.venues-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (min-width: 920px) {
+  .venues-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.venues-subtitle {
+  max-width: 40ch;
+  font-size: var(--text-base);
+  color: var(--ink-secondary);
+}
+
+.venues-showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .venues-showcase {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+}
+
+.venues-list {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.venue-item-wrap {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.venue-item {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding-block: clamp(1.25rem, 2.3vw, 1.85rem);
+  padding-inline: 0.35rem;
+  text-align: left;
+  transition:
+    padding-inline-start 0.35s var(--ease-editorial),
+    background-color 0.25s ease;
+}
+
+.venue-item__head {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1.15rem;
+}
+
+.venue-item__num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  transition: color 0.25s ease;
+}
+
+.venue-item__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  color: var(--ink-secondary);
+  transition: color 0.25s ease;
+}
+
+.venue-item__meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.venue-item__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent-lime);
+}
+
+.venue-item:hover,
+.venue-item.is-active {
+  padding-inline-start: 0.9rem;
+  background-color: rgba(244, 241, 234, 0.03);
+}
+
+.venue-item.is-active .venue-item__num {
+  color: var(--accent-orange);
+}
+
+.venue-item:hover .venue-item__name,
+.venue-item.is-active .venue-item__name {
+  color: var(--ink-primary);
+}
+
+.venue-mobile-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0 0.85rem 1.25rem;
+}
+
+.venue-mobile-preview img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+}
+
+.venue-mobile-preview__env {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 960px) {
+  .venue-mobile-preview {
+    display: none;
+  }
+}
+
+.venues-preview-col {
+  display: none;
+  position: sticky;
+  top: 6.5rem;
+}
+
+@media (min-width: 960px) {
+  .venues-preview-col {
+    display: block;
+  }
+}
+
+.venues-preview-frame {
+  position: relative;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-void);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.venues-preview-figure {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.venues-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.venues-preview-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 7, 9, 0.25) 0%,
+    rgba(7, 7, 9, 0.12) 45%,
+    rgba(7, 7, 9, 0.9) 100%
+  );
+}
+
+.venues-preview-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.venues-preview-caption__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-orange);
+}
+
+.venues-preview-caption__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 2.15rem);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.venues-preview-caption__sub {
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venue-item {
+    transition: background-color 0.2s ease;
+  }
+  .venue-item:hover,
+  .venue-item.is-active {
+    padding-inline-start: 0.35rem;
+  }
+}
