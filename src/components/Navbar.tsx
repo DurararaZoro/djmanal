@@ -78,9 +78,6 @@ export function Navbar() {
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="site-container site-header__inner">
           <a href="#home" className="brand-lockup" aria-label="DJ MANAL home">
-            <span className="brand-lockup__mark" aria-hidden="true">
-              <span className="brand-lockup__dot" />
-            </span>
             <span className="brand-lockup__text">{siteContent.brand.name}</span>
           </a>
 
@@ -105,7 +102,7 @@ export function Navbar() {
 
           <div className="site-header__actions">
             <a href="#contact" className="header-booking-btn">
-              <span>BOOKING</span>
+              <span>BOOK DJ MANAL</span>
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
 
@@ -118,7 +115,7 @@ export function Navbar() {
               aria-controls="mobile-nav-drawer"
             >
               <Menu size={20} aria-hidden="true" />
-              <span>MENU</span>
+              <span>Menu</span>
             </button>
           </div>
         </div>
@@ -142,14 +139,14 @@ export function Navbar() {
               aria-label="Close navigation menu"
               autoFocus
             >
-              <X size={22} aria-hidden="true" />
-              <span>CLOSE</span>
+              <X size={20} aria-hidden="true" />
+              <span>Close</span>
             </button>
           </div>
 
           <nav className="mobile-drawer__nav" aria-label="Mobile sections">
             <ul>
-              {siteContent.navigation.map((item, idx) => (
+              {siteContent.navigation.map((item) => (
                 <li key={item.href} className="mobile-drawer__item">
                   <a
                     href={item.href}
@@ -159,9 +156,6 @@ export function Navbar() {
                       handleMobileNavClick(item.href);
                     }}
                   >
-                    <span className="mobile-drawer__index">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
                     <span className="mobile-drawer__label">{item.label}</span>
                   </a>
                 </li>
@@ -181,10 +175,9 @@ export function Navbar() {
               <span>BOOK DJ MANAL</span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <div className="mobile-drawer__meta">
-              <span>{siteContent.brand.subHeadline}</span>
-              <span>{siteContent.footer.tagline}</span>
-            </div>
+            <p className="mobile-drawer__tagline">
+              {siteContent.brand.name} — {siteContent.brand.tagline}
+            </p>
           </div>
         </div>
       </dialog>

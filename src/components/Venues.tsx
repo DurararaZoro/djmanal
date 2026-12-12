@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MapPin } from 'lucide-react';
 import { siteContent } from '../data/siteContent';
 import './Venues.css';
 
@@ -14,22 +13,10 @@ export function Venues() {
   return (
     <section id="experience" className="section-shell venues-section">
       <div className="site-container">
-        <div className="section-meta">
-          <span className="section-index">
-            {venues.index} // {venues.eyebrow}
-          </span>
-          <span>SELECTED SPACES</span>
-        </div>
-
-        <div className="venues-header">
-          <h2 className="section-headline">
-            THE PLACES. THE ENERGY. <em>the</em> MEMORIES.
-          </h2>
-          <p className="venues-subtitle">{venues.subtitle}</p>
-        </div>
+        <h2 className="section-headline venues-headline">{venues.headline}</h2>
 
         <div className="venues-showcase">
-          <div className="venues-list" role="list" aria-label="Featured venues">
+          <div className="venues-list" role="list" aria-label="Venues">
             {venues.items.map((venue, idx) => {
               const isActive = idx === activeIdx;
               return (
@@ -42,21 +29,7 @@ export function Venues() {
                     onClick={() => setActiveIdx(idx)}
                     aria-pressed={isActive}
                   >
-                    <div className="venue-item__head">
-                      <span className="venue-item__num">{venue.index}</span>
-                      <span className="venue-item__name">{venue.name}</span>
-                    </div>
-
-                    <div className="venue-item__meta">
-                      {venue.location ? (
-                        <span className="venue-item__location">
-                          <MapPin size={14} aria-hidden="true" />
-                          <span>{venue.location}</span>
-                        </span>
-                      ) : (
-                        <span className="venue-item__env">{venue.environment}</span>
-                      )}
-                    </div>
+                    <span className="venue-item__name">{venue.name}</span>
                   </button>
 
                   {isActive && (
@@ -67,9 +40,6 @@ export function Venues() {
                         loading="lazy"
                         decoding="async"
                       />
-                      <span className="venue-mobile-preview__env">
-                        {venue.environment}
-                      </span>
                     </div>
                   )}
                 </div>
@@ -83,10 +53,10 @@ export function Venues() {
                 <motion.figure
                   key={activeVenue.id}
                   className="venues-preview-figure"
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.4, ease: revealEase }}
+                  transition={{ duration: 0.35, ease: revealEase }}
                 >
                   <img
                     src={activeVenue.image}
@@ -95,18 +65,8 @@ export function Venues() {
                     decoding="async"
                     className="venues-preview-img"
                   />
-                  <div className="venues-preview-scrim" aria-hidden="true" />
                   <figcaption className="venues-preview-caption">
-                    <div className="venues-preview-caption__top">
-                      <span>{activeVenue.index} // VENUE ATMOSPHERE</span>
-                    </div>
-                    <div className="venues-preview-caption__title">
-                      {activeVenue.name}
-                      {activeVenue.location ? `, ${activeVenue.location}` : ''}
-                    </div>
-                    <div className="venues-preview-caption__sub">
-                      {activeVenue.environment}
-                    </div>
+                    {activeVenue.name}
                   </figcaption>
                 </motion.figure>
               </AnimatePresence>

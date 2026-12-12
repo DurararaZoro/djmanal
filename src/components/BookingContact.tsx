@@ -49,13 +49,13 @@ export function BookingContact({ preselectedFormat }: BookingContactProps) {
     );
     const body = encodeURIComponent(
       [
-        `Organizer / Contact Name: ${organizerName || 'Not specified'}`,
+        `Name / Organization: ${organizerName || 'Not specified'}`,
         `Event Format: ${eventType}`,
-        `Target Date: ${eventDate || 'TBD'}`,
+        `Date: ${eventDate || 'TBD'}`,
         `Venue / Location: ${venueCity || 'TBD'}`,
         '',
-        `Notes / Crowd Profile:`,
-        notes || 'Please share availability and booking requirements.',
+        `Event Notes:`,
+        notes || 'Please share availability and booking details.',
       ].join('\n')
     );
 
@@ -68,23 +68,16 @@ export function BookingContact({ preselectedFormat }: BookingContactProps) {
       <div className="contact-glow" aria-hidden="true" />
 
       <div className="site-container">
-        <div className="section-meta">
-          <span className="section-index">
-            {contact.index} // {contact.eyebrow}
-          </span>
-          <span>DIRECT REPRESENTATION</span>
-        </div>
-
         <div className="contact-grid">
           <motion.div
             className="contact-pitch"
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, ease: revealEase }}
+            transition={{ duration: 0.75, ease: revealEase }}
           >
             <h2 className="section-headline contact-headline">
-              LET&apos;S MAKE THE NIGHT <em>unforgettable.</em>
+              {contact.headline}
             </h2>
 
             <p className="contact-subtitle">{contact.subtitle}</p>
@@ -100,24 +93,24 @@ export function BookingContact({ preselectedFormat }: BookingContactProps) {
               </button>
 
               <a href={contact.phoneHref} className="btn-secondary">
-                <Phone size={15} aria-hidden="true" />
-                <span>CALL BOOKINGS</span>
+                <Phone size={16} aria-hidden="true" />
+                <span>Call {contact.phoneDisplay}</span>
               </a>
             </div>
           </motion.div>
 
           <motion.div
             className="contact-ledger"
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: revealEase }}
+            transition={{ duration: 0.75, delay: 0.1, ease: revealEase }}
           >
             <a href={contact.phoneHref} className="contact-channel">
               <div className="contact-channel__left">
                 <span className="contact-channel__label">
-                  <Phone size={14} aria-hidden="true" />
-                  <span>PHONE // CLICK TO CALL</span>
+                  <Phone size={15} aria-hidden="true" />
+                  <span>Phone</span>
                 </span>
                 <span className="contact-channel__value">
                   {contact.phoneDisplay}
@@ -129,8 +122,8 @@ export function BookingContact({ preselectedFormat }: BookingContactProps) {
             <a href={contact.emailHref} className="contact-channel">
               <div className="contact-channel__left">
                 <span className="contact-channel__label">
-                  <Mail size={14} aria-hidden="true" />
-                  <span>GMAIL // BOOKINGS &amp; PRESS</span>
+                  <Mail size={15} aria-hidden="true" />
+                  <span>Email</span>
                 </span>
                 <span className="contact-channel__value">
                   {contact.emailDisplay}
@@ -147,8 +140,8 @@ export function BookingContact({ preselectedFormat }: BookingContactProps) {
             >
               <div className="contact-channel__left">
                 <span className="contact-channel__label">
-                  <Instagram size={14} aria-hidden="true" />
-                  <span>INSTAGRAM // OFFICIAL PROFILE</span>
+                  <Instagram size={15} aria-hidden="true" />
+                  <span>Instagram</span>
                 </span>
                 <span className="contact-channel__value">
                   {contact.instagramHandle}
@@ -170,12 +163,9 @@ export function BookingContact({ preselectedFormat }: BookingContactProps) {
       >
         <div className="booking-dialog__panel">
           <div className="booking-dialog__header">
-            <div>
-              <span className="booking-dialog__eyebrow">BOOKING BRIEF</span>
-              <h2 id="booking-dialog-title" className="booking-dialog__title">
-                BOOK DJ MANAL
-              </h2>
-            </div>
+            <h2 id="booking-dialog-title" className="booking-dialog__title">
+              BOOK DJ MANAL
+            </h2>
             <button
               type="button"
               className="booking-dialog__close"
@@ -194,7 +184,7 @@ export function BookingContact({ preselectedFormat }: BookingContactProps) {
                 type="text"
                 name="name"
                 autoComplete="name"
-                placeholder="e.g., Club Management / Event Planner"
+                placeholder="Your name or event team"
                 value={organizerName}
                 onChange={(e) => setOrganizerName(e.target.value)}
                 required
@@ -241,11 +231,11 @@ export function BookingContact({ preselectedFormat }: BookingContactProps) {
             </div>
 
             <div className="booking-field">
-              <label htmlFor="booking-notes">Crowd &amp; Set Notes</label>
+              <label htmlFor="booking-notes">Event Notes</label>
               <textarea
                 id="booking-notes"
                 rows={3}
-                placeholder="Share expected audience vibe, set duration, or sound requirements..."
+                placeholder="Share expected audience, timing, or sound setup details..."
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
               />
@@ -253,7 +243,7 @@ export function BookingContact({ preselectedFormat }: BookingContactProps) {
 
             <div className="booking-form__actions">
               <button type="submit" className="btn-primary booking-form__submit">
-                <span>COMPOSE EMAIL INQUIRY</span>
+                <span>Send Booking Email</span>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </button>
               <button
@@ -261,7 +251,7 @@ export function BookingContact({ preselectedFormat }: BookingContactProps) {
                 className="btn-secondary"
                 onClick={closeBookingModal}
               >
-                CANCEL
+                Cancel
               </button>
             </div>
           </form>

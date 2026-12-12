@@ -17,7 +17,6 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="film-grain" aria-hidden="true" />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

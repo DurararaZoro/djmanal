@@ -61,31 +61,19 @@ export function Gallery() {
   return (
     <section id="gallery" className="section-shell gallery-section">
       <div className="site-container">
-        <div className="section-meta">
-          <span className="section-index">
-            {gallery.index} // {gallery.eyebrow}
-          </span>
-          <span>LIGHT · SMOKE · CROWD</span>
-        </div>
+        <h2 className="section-headline gallery-headline">{gallery.headline}</h2>
 
-        <div className="gallery-header">
-          <h2 className="section-headline">
-            FEEL <em>the</em> MOMENT.
-          </h2>
-          <p className="gallery-subtitle">{gallery.subtitle}</p>
-        </div>
-
-        <div className="gallery-masonry">
+        <div className="gallery-grid">
           {gallery.photos.map((photo, idx) => (
             <motion.figure
               key={photo.id}
-              className={`gallery-tile gallery-tile--${photo.aspect}`}
-              initial={{ opacity: 0, y: 24 }}
+              className={`gallery-tile gallery-tile--${photo.orientation}`}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{
-                duration: 0.7,
-                delay: (idx % 3) * 0.08,
+                duration: 0.65,
+                delay: idx * 0.06,
                 ease: revealEase,
               }}
             >
@@ -93,23 +81,22 @@ export function Gallery() {
                 type="button"
                 className="gallery-tile__trigger"
                 onClick={() => openPhoto(idx)}
-                aria-label={`Open full view: ${photo.category} — ${photo.caption}`}
+                aria-label={`View image: ${photo.title}`}
               >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="gallery-tile__img"
-                />
-                <div className="gallery-tile__overlay">
-                  <div className="gallery-tile__top">
-                    <span className="gallery-tile__cat">{photo.category}</span>
-                    <span className="gallery-tile__expand" aria-hidden="true">
-                      <Expand size={15} />
-                    </span>
-                  </div>
-                  <div className="gallery-tile__caption">{photo.caption}</div>
+                <div className="gallery-tile__media">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="gallery-tile__img"
+                  />
+                </div>
+                <div className="gallery-tile__bar">
+                  <span className="gallery-tile__title">{photo.title}</span>
+                  <span className="gallery-tile__expand" aria-hidden="true">
+                    <Expand size={15} />
+                  </span>
                 </div>
               </button>
             </motion.figure>
@@ -128,13 +115,11 @@ export function Gallery() {
           <div className="gallery-lightbox__bar">
             <div className="gallery-lightbox__meta">
               <span className="gallery-lightbox__counter">
-                {selectedIdx !== null
-                  ? String(selectedIdx + 1).padStart(2, '0')
-                  : '01'}{' '}
-                / {String(gallery.photos.length).padStart(2, '0')}
+                {selectedIdx !== null ? selectedIdx + 1 : 1} /{' '}
+                {gallery.photos.length}
               </span>
-              <span id="lightbox-title" className="gallery-lightbox__cat">
-                {activePhoto.category}
+              <span id="lightbox-title" className="gallery-lightbox__title">
+                {activePhoto.title}
               </span>
             </div>
 
@@ -145,7 +130,7 @@ export function Gallery() {
               aria-label="Close fullscreen image viewer"
               autoFocus
             >
-              <span>CLOSE</span>
+              <span>Close</span>
               <X size={18} aria-hidden="true" />
             </button>
           </div>
@@ -170,7 +155,7 @@ export function Gallery() {
                 aria-label="Previous gallery image"
               >
                 <ChevronLeft size={18} aria-hidden="true" />
-                <span>PREV</span>
+                <span>Prev</span>
               </button>
               <button
                 type="button"
@@ -178,7 +163,7 @@ export function Gallery() {
                 onClick={() => stepPhoto(1)}
                 aria-label="Next gallery image"
               >
-                <span>NEXT</span>
+                <span>Next</span>
                 <ChevronRight size={18} aria-hidden="true" />
               </button>
             </div>

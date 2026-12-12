@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { siteContent } from '../data/siteContent';
 import './About.css';
 
@@ -9,69 +10,43 @@ export function About() {
 
   return (
     <section id="about" className="section-shell about-section">
-      <div className="site-container">
-        <div className="section-meta">
-          <span className="section-index">
-            {about.index} // {about.eyebrow}
-          </span>
-          <span>OPEN-FORMAT CRAFT</span>
-        </div>
+      <div className="site-container about-layout">
+        <motion.figure
+          className="about-visual"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, ease: revealEase }}
+        >
+          <div className="about-frame">
+            <img
+              src={about.image}
+              alt={about.imageAlt}
+              loading="lazy"
+              decoding="async"
+              className="about-frame__image"
+            />
+          </div>
+        </motion.figure>
 
-        <div className="about-layout">
-          <motion.div
-            className="about-visual-col"
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.85, ease: revealEase }}
-          >
-            <figure className="about-frame">
-              <div className="about-frame__image-wrap">
-                <img
-                  src={about.image}
-                  alt={about.imageAlt}
-                  loading="lazy"
-                  decoding="async"
-                  className="about-frame__image"
-                />
-                <span className="about-frame__corner" aria-hidden="true" />
-              </div>
-              <figcaption className="about-frame__caption">
-                <span>DJ MANAL</span>
-                <span>OPEN FORMAT ARTIST</span>
-              </figcaption>
-            </figure>
-          </motion.div>
+        <motion.div
+          className="about-copy"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: revealEase }}
+        >
+          <h2 className="section-headline about-headline">{about.headline}</h2>
 
-          <motion.div
-            className="about-copy-col"
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.85, delay: 0.12, ease: revealEase }}
-          >
-            <h2 className="section-headline about-headline">
-              THE ARTIST BEHIND <em>the</em> SOUND.
-            </h2>
+          <p className="about-body">{about.body}</p>
 
-            <p className="about-lead">{about.lead}</p>
-
-            <div className="about-body">
-              {about.paragraphs.map((text, idx) => (
-                <p key={idx}>{text}</p>
-              ))}
-            </div>
-
-            <dl className="about-pillars">
-              {about.pillars.map((item) => (
-                <div key={item.label} className="about-pillar">
-                  <dt>{item.label}</dt>
-                  <dd>{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </motion.div>
-        </div>
+          <div className="about-cta">
+            <a href="#contact" className="btn-primary">
+              <span>BOOK DJ MANAL</span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
