@@ -1,5 +1,6 @@
 import { Instagram, Mail, Phone } from 'lucide-react';
 import { siteContent } from '../data/siteContent';
+import { BrandLogo } from './BrandLogo';
 import './Footer.css';
 
 export function Footer() {
@@ -10,7 +11,7 @@ export function Footer() {
       <div className="site-container">
         <div className="site-footer__top">
           <div className="site-footer__identity">
-            <span className="site-footer__wordmark">{brand.name}</span>
+            <BrandLogo size="footer" />
             <span className="site-footer__tagline">{brand.tagline}</span>
           </div>
 

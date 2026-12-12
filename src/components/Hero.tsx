@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { siteContent } from '../data/siteContent';
+import { BrandLogo } from './BrandLogo';
 import './Hero.css';
 
 const revealEase = [0.22, 1, 0.36, 1] as const;
@@ -18,13 +19,10 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: revealEase }}
         >
-          <p className="hero__identity">
-            <span className="hero__artist">{brand.name}</span>
-            <span className="hero__sep" aria-hidden="true">
-              /
-            </span>
+          <div className="hero__identity">
+            <BrandLogo size="hero" />
             <span className="hero__role">{brand.role}</span>
-          </p>
+          </div>
 
           <h1 className="hero__title">
             BEYOND

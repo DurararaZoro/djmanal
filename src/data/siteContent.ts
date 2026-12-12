@@ -35,6 +35,7 @@ export interface GalleryPhoto {
 export const siteContent = {
   brand: {
     name: 'DJ MANAL',
+    logo: '/images/dj-manal-logo.png',
     role: 'OPEN-FORMAT DJ',
     tagline: 'BEYOND THE BEAT.',
     description:

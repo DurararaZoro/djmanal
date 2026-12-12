@@ -1,0 +1,32 @@
+.brand-wordmark {
+  position: relative;
+  display: inline-block;
+  aspect-ratio: 750 / 314;
+  overflow: hidden;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.brand-wordmark--nav {
+  width: clamp(5.75rem, 12vw, 7rem);
+}
+
+.brand-wordmark--hero {
+  width: clamp(9.5rem, 22vw, 13.5rem);
+}
+
+.brand-wordmark--footer {
+  width: clamp(8.5rem, 18vw, 12rem);
+}
+
+.brand-wordmark__img {
+  position: absolute;
+  width: 136.533%;
+  height: auto;
+  max-width: none;
+  left: -20.8%;
+  top: -48.408%;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+  user-select: none;
+}

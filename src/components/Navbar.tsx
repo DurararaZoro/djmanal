@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { siteContent } from '../data/siteContent';
+import { BrandLogo } from './BrandLogo';
 import './Navbar.css';
 
 export function Navbar() {
@@ -78,7 +79,7 @@ export function Navbar() {
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="site-container site-header__inner">
           <a href="#home" className="brand-lockup" aria-label="DJ MANAL home">
-            <span className="brand-lockup__text">{siteContent.brand.name}</span>
+            <BrandLogo size="nav" decorative />
           </a>
 
           <nav className="desktop-nav" aria-label="Primary">
@@ -126,7 +127,7 @@ export function Navbar() {
       >
         <div className="mobile-drawer__panel">
           <div className="mobile-drawer__top">
-            <span className="mobile-drawer__brand">{siteContent.brand.name}</span>
+            <BrandLogo size="nav" />
             <button
               type="button"
               className="mobile-drawer__close"
