@@ -36,7 +36,6 @@ export const siteContent = {
   brand: {
     name: 'DJ MANAL',
     logo: '/images/dj-manal-logo.png',
-    role: 'OPEN-FORMAT DJ',
     tagline: 'BEYOND THE BEAT.',
     description:
       'Creating unforgettable musical experiences through rhythm, energy, and sound.',

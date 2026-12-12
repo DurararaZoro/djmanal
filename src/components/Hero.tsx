@@ -21,7 +21,6 @@ export function Hero() {
         >
           <div className="hero__identity">
             <BrandLogo size="hero" />
-            <span className="hero__role">{brand.role}</span>
           </div>
 
           <h1 className="hero__title">
