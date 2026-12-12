@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
 import { siteContent } from '../data/siteContent';
 import './Hero.css';
 
@@ -34,16 +33,6 @@ export function Hero() {
           </h1>
 
           <p className="hero__description">{brand.description}</p>
-
-          <div className="hero__actions">
-            <a href="#contact" className="btn-primary">
-              <span>{hero.primaryCta}</span>
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-            <a href="#experience" className="btn-secondary">
-              <span>{hero.secondaryCta}</span>
-            </a>
-          </div>
         </motion.div>
 
         <motion.figure

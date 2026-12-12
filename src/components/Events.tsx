@@ -26,10 +26,6 @@ export function Events({ onSelectEventFormat }: EventsProps) {
       <div className="site-container">
         <div className="events-top">
           <h2 className="section-headline events-headline">{events.headline}</h2>
-          <a href="#contact" className="btn-primary">
-            <span>{events.ctaLabel}</span>
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </a>
         </div>
 
         <div className="events-layout">

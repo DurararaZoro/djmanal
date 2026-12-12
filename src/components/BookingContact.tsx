@@ -92,9 +92,8 @@ export function BookingContact({ preselectedFormat }: BookingContactProps) {
                 <ArrowUpRight size={17} aria-hidden="true" />
               </button>
 
-              <a href={contact.phoneHref} className="btn-secondary">
-                <Phone size={16} aria-hidden="true" />
-                <span>Call {contact.phoneDisplay}</span>
+              <a href="#experience" className="btn-secondary">
+                <span>{siteContent.hero.secondaryCta}</span>
               </a>
             </div>
           </motion.div>

@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
 import { siteContent } from '../data/siteContent';
 import './About.css';
 
@@ -39,13 +38,6 @@ export function About() {
           <h2 className="section-headline about-headline">{about.headline}</h2>
 
           <p className="about-body">{about.body}</p>
-
-          <div className="about-cta">
-            <a href="#contact" className="btn-primary">
-              <span>BOOK DJ MANAL</span>
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-          </div>
         </motion.div>
       </div>
     </section>

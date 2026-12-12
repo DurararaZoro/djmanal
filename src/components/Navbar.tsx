@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { siteContent } from '../data/siteContent';
 import './Navbar.css';
 
@@ -101,11 +101,6 @@ export function Navbar() {
           </nav>
 
           <div className="site-header__actions">
-            <a href="#contact" className="header-booking-btn">
-              <span>BOOK DJ MANAL</span>
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-
             <button
               type="button"
               className="mobile-menu-trigger"
@@ -164,17 +159,6 @@ export function Navbar() {
           </nav>
 
           <div className="mobile-drawer__footer">
-            <a
-              href="#contact"
-              className="btn-primary mobile-drawer__cta"
-              onClick={(e) => {
-                e.preventDefault();
-                handleMobileNavClick('#contact');
-              }}
-            >
-              <span>BOOK DJ MANAL</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
             <p className="mobile-drawer__tagline">
               {siteContent.brand.name} — {siteContent.brand.tagline}
             </p>
