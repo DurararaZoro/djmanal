@@ -6,7 +6,6 @@ import { About } from './components/About';
 import { Genres } from './components/Genres';
 import { Venues } from './components/Venues';
 import { Events } from './components/Events';
-import { Gallery } from './components/Gallery';
 import { BookingContact } from './components/BookingContact';
 import { Footer } from './components/Footer';
 
@@ -29,7 +28,6 @@ export default function App() {
         <Genres />
         <Venues />
         <Events onSelectEventFormat={setSelectedEventFormat} />
-        <Gallery />
         <BookingContact preselectedFormat={selectedEventFormat} />
       </main>
 

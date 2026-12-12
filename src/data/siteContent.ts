@@ -46,7 +46,6 @@ export const siteContent = {
     { label: 'About', href: '#about' },
     { label: 'Music', href: '#music' },
     { label: 'Experience', href: '#experience' },
-    { label: 'Gallery', href: '#gallery' },
     { label: 'Contact', href: '#contact' },
   ] as NavItem[],
 
