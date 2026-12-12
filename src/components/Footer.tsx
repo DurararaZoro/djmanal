@@ -4,7 +4,7 @@ import { BrandLogo } from './BrandLogo';
 import './Footer.css';
 
 export function Footer() {
-  const { brand, navigation, contact, footer } = siteContent;
+  const { brand, contact, footer } = siteContent;
 
   return (
     <footer className="site-footer">
@@ -14,18 +14,6 @@ export function Footer() {
             <BrandLogo size="footer" />
             <span className="site-footer__tagline">{brand.tagline}</span>
           </div>
-
-          <nav aria-label="Footer">
-            <ul className="site-footer__nav">
-              {navigation.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} className="site-footer__link">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
 
         <div className="site-footer__bottom">
